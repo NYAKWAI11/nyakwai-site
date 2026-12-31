@@ -1,0 +1,93 @@
+[
+ {
+  "id": "bonne-annee",
+  "paraitLe": "2027-01-01T10:00:00Z",
+  "titre": "Bonne année 2027",
+  "texte": "Toute l'équipe NYAKWAÏ vous souhaite une très belle année 2027.\nQue cette année soit celle de votre maison, mur après mur, en terre cuite de Côte d'Ivoire. 🎆",
+  "image": "2027-01-01-bonne-annee.jpg"
+ },
+ {
+  "id": "diaspora-construire-au-pays",
+  "paraitLe": "2027-01-03T20:00:00Z",
+  "titre": "Votre maison au pays",
+  "texte": "Vous vivez en France et vous voulez bâtir en Côte d'Ivoire ? Vous êtes loin, nos briques sont déjà là : chez nous, elles sèchent à l'abri avant la cuisson.\n\n✅ vos plans en 3D, avant la première brique\n✅ votre chantier en photos, chaque semaine\n✅ un seul interlocuteur, de la brique au toit\n✅ votre prix au m² de mur, par WhatsApp",
+  "image": "2027-01-03-diaspora-construire-au-pays.jpg"
+ },
+ {
+  "id": "de-la-terre-au-mur",
+  "paraitLe": "2027-01-05T18:30:00Z",
+  "titre": "De la terre au mur",
+  "texte": "Façonnée, séchée, cuite chez nous.\n1. Façonnée : notre argile, moulée en grand format.\n2. Séchée à l'air : sous abri, le temps qu'il faut.\n3. Cuite : la couleur de la terre, pour toujours.",
+  "image": "2027-01-05-de-la-terre-au-mur.jpg"
+ },
+ {
+  "id": "grand-format",
+  "paraitLe": "2027-01-08T18:30:00Z",
+  "titre": "Une grande brique, un mur qui monte vite",
+  "texte": "Pourquoi nous vendons au mètre carré ? Parce que nos briques sont grand format, environ 23 × 11 × 7 cm.\n✅ 55 briques pour un mètre carré de mur\n✅ moins de joints, moins de mortier\n✅ comparez au m², pas à la brique",
+  "image": "2027-01-08-grand-format.jpg"
+ },
+ {
+  "id": "combien-pour-mes-murs",
+  "paraitLe": "2027-01-10T20:00:00Z",
+  "titre": "Vos m², nos briques",
+  "texte": "10 m² de mur : 550 briques. 50 m² : 2 750 briques. 100 m² : 5 500 briques.\nEnvoyez-nous votre plan ou vos surfaces sur WhatsApp : votre devis au m², transport compris, dans la journée.",
+  "image": "2027-01-10-combien-pour-mes-murs.jpg"
+ },
+ {
+  "id": "architectes",
+  "paraitLe": "2027-01-12T18:30:00Z",
+  "titre": "Architectes, prescrivez la terre cuite",
+  "texte": "Pour vos projets 2027 :\n✅ un prix au m² pour chiffrer vos devis sans détour\n✅ des briques fabriquées chez nous, dans notre argile\n✅ des façades qui se passent d'enduit",
+  "image": "2027-01-12-architectes.jpg"
+ },
+ {
+  "id": "saison-seche",
+  "paraitLe": "2027-01-15T18:30:00Z",
+  "titre": "Il ne pleut pas, bâtissez !",
+  "texte": "Janvier, en pleine saison sèche : le soleil sèche nos briques, et la pluie n'arrête pas votre chantier.\nC'est maintenant qu'on bâtit.",
+  "image": "2027-01-15-saison-seche.jpg"
+ },
+ {
+  "id": "chantier-en-photos",
+  "paraitLe": "2027-01-17T20:00:00Z",
+  "titre": "Votre chantier dans votre poche",
+  "texte": "Vous construisez de loin ?\n✅ les photos de l'avancement, sur WhatsApp\n✅ vos briques comptées et chargées devant vous, en vidéo\n✅ un seul interlocuteur qui vous répond",
+  "image": "2027-01-17-chantier-en-photos.jpg"
+ },
+ {
+  "id": "fraicheur",
+  "paraitLe": "2027-01-19T18:30:00Z",
+  "titre": "Dehors, il fait chaud. Chez vous, moins.",
+  "texte": "Terre cuite ou parpaing ?\n✅ un mur qui garde mieux la fraîcheur en pleine journée\n✅ une matière qui régule l'humidité des chambres\n✅ une brique qui reste belle sans enduit ni peinture\n✅ de l'argile et du feu, rien d'autre",
+  "image": "2027-01-19-fraicheur.jpg"
+ },
+ {
+  "id": "vos-questions",
+  "paraitLe": "2027-01-22T18:30:00Z",
+  "titre": "Vous demandez, on répond",
+  "texte": "Combien de briques au m² ? 55 briques grand format pour un mètre carré de mur.\nCombien coûte le m² ? Envoyez vos surfaces sur WhatsApp : votre prix au m², transport compris, dans la journée.\nLivrez-vous partout ? Partout en Côte d'Ivoire, à partir de 10 m² de mur.",
+  "image": "2027-01-22-vos-questions.jpg"
+ },
+ {
+  "id": "sechees-a-l-abri",
+  "paraitLe": "2027-01-24T20:00:00Z",
+  "titre": "Avant le feu, après le feu",
+  "texte": "Le secret d'une bonne brique : avant le feu, chaque brique sèche à l'air, sous abri. Une brique bien séchée cuit sans se fendre, et votre mur dure.",
+  "image": "2027-01-24-sechees-a-l-abri.jpg"
+ },
+ {
+  "id": "maison-terre-cuite",
+  "paraitLe": "2027-01-26T18:30:00Z",
+  "titre": "Une maison en terre cuite",
+  "texte": "De la fondation au toit : des murs en briques pleines ou perforées, une façade en plaquette de parement.\nUn seul fournisseur, un seul devis au m².",
+  "image": "2027-01-26-maison-terre-cuite.jpg"
+ },
+ {
+  "id": "une-matiere-qui-dure",
+  "paraitLe": "2027-01-29T18:30:00Z",
+  "titre": "Vos enfants y feront grandir les leurs",
+  "texte": "Bâtir pour vos enfants : la terre cuite ne rouille pas et ne pourrit pas, et sa couleur ne passe pas au soleil.\nNos anciens bâtissaient déjà en terre.",
+  "image": "2027-01-29-une-matiere-qui-dure.jpg"
+ }
+]
