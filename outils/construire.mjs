@@ -1,15 +1,17 @@
 /* Construit toutes les pages de mienyakwaiso.com :   node outils/construire.mjs
-   Présentation calquée sur saint-gobain.com (demande de la direction, 2 janvier 2027) : barre flottante,
-   grande photo teintée, cartes arrondies, pied sombre. Logo, photos, textes et couleurs sont les nôtres.
+   Combinaison de saint-gobain.com, wienerberger.fr et de notre ancien site (demande de la direction, 2 janvier 2027) :
+   le détail des emprunts est en tête de site.css. Logo, photos, textes et couleurs sont les nôtres.
+   site.css et site.js sont LES MÊMES dans nyakwai-terrecuite : toute retouche se recopie dans l'autre dépôt.
    Ne jamais retoucher un .html à la main : la prochaine construction l'écraserait.
    RÈGLES TENUES ICI : aucun prix affiché, aucun délai de devis promis, transport chiffré à
    part, aucune caractéristique technique de nos briques avant les essais, une photo qui n'est
    pas la nôtre porte la mention « Image d'illustration ». Ni four ni machine en photo.
    Le dossier actualites/ sert AUSSI terrecuite.ci : ne pas le déplacer. */
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { ecrire, finir } from './langues.mjs';
 const ICI = new URL('../', import.meta.url), DIM = JSON.parse(readFileSync(new URL('outils/images.json', ICI)));
 const CAT = JSON.parse(readFileSync(new URL('images/catalogue/index.json', ICI)));
-const SITE = 'https://mienyakwaiso.com/', TC = 'https://terrecuite.ci/', V = '2', TEL = '+225 05 85 79 49 69', NOM = 'MIENYAKWAISO ANWANZE SARL';
+const SITE = 'https://mienyakwaiso.com/', TC = 'https://terrecuite.ci/', V = '3', TEL = '+225 05 85 79 49 69', NOM = 'MIENYAKWAISO ANWANZE SARL';
 const ech = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const nu = s => s.replace(/<(script|style|svg)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 const wa = t => 'https://wa.me/2250585794969?text=' + encodeURIComponent(t);
@@ -18,7 +20,7 @@ const I = {
   liste: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>', magasin: '<path d="M4 10v10h16V10M3 10l2-6h14l2 6zM10 20v-6h4v6"/>',
   lettre: '<path d="M3 6h18v13H3zM3 7l9 7 9-7"/>', wa: '<path d="M4 20l1.3-4A8.5 8.5 0 1 1 8.300 19z"/><path d="M9 8.500c0 4 2.500 6.500 6.500 6.500l.5-2-2.200-1-1 1c-1.300-.5-2.300-1.500-2.800-2.800l1-1L10 7z"/>',
   fleche: '<path d="M4 12h16M13 5l7 7-7 7"/>', gauche: '<path d="M20 12H4M11 5l-7 7 7 7"/>', pause: '<path d="M8 5v14M16 5v14"/>', jeu: '<path d="M8 5l11 7-11 7z"/>',
-  soleil: '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>', lune: '<path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/>', brique: '<path d="M3 5h18v14H3zM3 12h18M12 5v7M8 12v7M16 12v7"/>', ok: '<circle cx="12" cy="12" r="9.500"/><path d="m7.500 12.300 3 3 6-6.300"/>', lieu: '<path d="M12 21.500s7-6.700 7-12a7 7 0 0 0-14 0c0 5.300 7 12 7 12z"/><circle cx="12" cy="9.500" r="2.500"/>',
+  soleil: '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>', lune: '<path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/>', maison: '<path d="M3 11.500 12 4l9 7.500M5.500 10v10h13V10M10 20v-6h4v6"/>', brique: '<path d="M3 5h18v14H3zM3 12h18M12 5v7M8 12v7M16 12v7"/>', ok: '<circle cx="12" cy="12" r="9.500"/><path d="m7.500 12.300 3 3 6-6.300"/>', lieu: '<path d="M12 21.500s7-6.700 7-12a7 7 0 0 0-14 0c0 5.300 7 12 7 12z"/><circle cx="12" cy="9.500" r="2.500"/>',
   camion: '<path d="M2 6h12v10H2zM14 9.500h4l3.500 3.500v3H14z"/><circle cx="7" cy="18" r="2"/><circle cx="17.500" cy="18" r="2"/>', cote: '<path d="m8 8-4 4 4 4M16 8l4 4-4 4"/>',
   fb: '<path d="M14 21v-7.500h2.700l.5-3.200H14V8.300c0-1 .4-1.700 1.800-1.700h1.500V3.700C16.900 3.600 16 3.500 15 3.500c-2.500 0-4.200 1.500-4.200 4.300v2.500H8v3.200h2.800V21z"/>',
   ig: '<rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/>',
@@ -49,10 +51,12 @@ const fam = id => F.find(f => f.id === id);
 
 /* ---------------------------------------------------------------- morceaux */
 let Z = '';                                                  // racine relative de la page en cours
-const img = (n, alt, o = {}) => { const [w, h, p] = DIM[n]; return `<img src="${Z}images/w/${n}-${o.g ? 1400 : 640}.webp" srcset="${Z}images/w/${n}-640.webp ${p}w, ${Z}images/w/${n}-1400.webp ${Math.max(w, p + 1)}w" sizes="${o.s || '(max-width:760px) 100vw, 33vw'}" width="${w}" height="${h}" alt="${ech(alt)}"${o.now ? ' fetchpriority="high"' : ' loading="lazy"'}>`; };
+const img = (n, alt, o = {}) => { const [w, h, p] = DIM[n]; return `<img src="${Z}images/w/${n}-${o.g ? 1400 : 640}.webp" srcset="${Z}images/w/${n}-640.webp ${p}w, ${Z}images/w/${n}-1400.webp ${Math.max(w, p + 1)}w${o.g && NETTES.includes(n) ? `, ${Z}images/w/${n}-2200.webp 2200w` : ''}" sizes="${o.s || '(max-width:760px) 100vw, 33vw'}" width="${w}" height="${h}" alt="${ech(alt)}"${o.now ? ' fetchpriority="high"' : ' loading="lazy"'}>`; };
 /* photos qui ne sont pas les nôtres : la mention se pose toute seule */
 const AUTRES = ['architecte', 'architectes-chantier', 'btp-terre-cuite', 'camion-charge', 'livraison', 'hero-btp', 'ingenieure', 'maison-finition', 'maison-parement', 'parement-mur', 'racines', 'claustra', 'hourdis', 'tomette', 'tuile', 'second-choix', 'brique-perforee-18-trous', 'm2', 'm3', 'm4', 'm5', 'm6'];
 const dehors = n => AUTRES.includes(n) || (/-\d\d$/.test(n) && !/tien/.test(n));
+/* ces photos existent aussi en 2200 px, pour rester nettes sur les grands écrans */
+const NETTES = ['cuites-pile-perspective', 'cuites-pile-et-graminees', 'cuites-mur-de-briques', 'cuites-mur-texture', 'cuites-pile-dessus', 'cuites-pile-face', 'cuites-pile-haute', 'cuites-pile-angle'];
 const MENTION = '<span class="illus">Image d\'illustration</span>', illus = n => dehors(n) ? MENTION : '';
 const lien = u => /^(https|mailto|tel)/.test(u) ? u : Z + u;
 const carte = (u, n, alt, t, d, o = {}) => `<a class="carte ${o.cl || ''}" href="${lien(u)}"${o.at || ''}><div class="ph">${img(n, alt, { s: o.s })}${illus(n)}</div><div class="in"><h3>${t}</h3><p>${d}</p>${o.lien ? `<span class="suite"><u>${o.lien}</u>${ic('fleche')}</span>` : ''}</div></a>`;
@@ -67,6 +71,11 @@ const ouv = (t, d, b = '') => { const [n, alt] = PHOTO || SANS[ICIPAGE] || ['equ
 /* hauteur à garder quand la photo est rognée en bandeau : les visages d'abord */
 const HAUT = { 'lambris-tien-137': 92, 'serrurerie-01': 62, equipe: 12, toles: 8, 'fer-a-beton': 12, 'hero-btp': 30 };
 const bandeau = (n, alt) => { PHOTO = [n, alt]; return ''; };
+const feu = () => `<div class="feu">${img('cuites-pile-face', 'Nos briques après la cuisson', { s: '100vw', g: 1 })}<img class="av" src="${Z}images/w/briques-crues-sechage-1400.webp" width="1400" height="561" alt="Nos briques crues au séchage, avant la cuisson" loading="lazy"><span class="g">Avant le feu</span><span class="d">Après le feu</span><i>${ic('cote')}</i><input type="range" min="0" max="100" value="50" aria-label="Comparer les briques avant et après le feu"></div>`;
+/* accès rapides posés sur la grande photo : la recherche, puis quatre portes */
+const acces = (ex, l) => `<div class="large"><nav class="acces" aria-label="Accès rapides"><button type="button" data-rech>${ic('loupe')}<span>Que cherchez-vous ?<small>${ex}</small></span></button>${l.map(([i, t, d, u]) => `<a href="${lien(u)}">${ic(i)}<span>${t}<small>${d}</small></span></a>`).join('')}</nav></div>`;
+const calculette = () => `<form class="calculette"><label>Mon mur, en m²<input class="champ" type="number" min="0" max="100000" step="1" value="80" inputmode="decimal"></label><p aria-live="polite"><b>4 400</b><span>briques grand format</span></p><div class="boutons"><a class="btn" href="${wa('Bonjour, je souhaite mon prix au m² pour des briques de terre cuite.')}">Mon prix au m²</a><a class="suite" href="${lien(CALCUL)}"><u>Dessiner mon mur</u>${ic('fleche')}</a></div></form>`;
+const CALCUL = TC + 'calcul.html';
 const fiche = s => `<table class="fiche">${s.map(([a, b]) => `<tr><th scope="row">${a}</th><td>${b}</td></tr>`).join('')}</table>`;
 const photo = (n, alt, l = '') => `<div><div class="zoom">${img(n, alt, { s: '(max-width:760px) 100vw, 50vw' })}</div>${l || dehors(n) ? `<p class="legende">${[dehors(n) ? 'Image d\'illustration.' : '', l].filter(Boolean).join(' ')}</p>` : ''}</div>`;
 const blocs = (l, cl = 'trois') => `<div class="${cl}">${l.map(([a, b]) => `<div class="encart"><h3>${a}</h3><p>${b}</p></div>`).join('')}</div>`;
@@ -102,6 +111,7 @@ const menu = page => MENU.map(m => {
 
 const question = (n = 'accueil-client', t = 'Une question ? Besoin de conseils ?') => `<section class="question">${img(n, '', { s: '100vw', g: 1 })}${illus(n)}<div class="large"><div class="fiche-blanche"><h2>${t}</h2><p>Une liste de matériaux, un plan, ou simplement une idée et un budget : nous répondons avec des chiffres.</p><div class="boutons"><a class="btn" href="${Z}contact.html">Contactez-nous</a><a class="suite" href="${wa('Bonjour, je vous contacte depuis votre site.')}"><u>Écrire sur WhatsApp</u>${ic('fleche')}</a></div></div></div></section>`;
 const pied = () => `
+<div class="promesses"><ul class="large"><li>${ic('magasin')}Un magasin ouvert depuis 2016</li><li>${ic('ok')}Le transport chiffré à part, toujours</li><li>${ic('camion')}Livraison partout en Côte d'Ivoire</li></ul></div>
 <footer class="pied"><div class="large pied__haut"><a class="logo" href="${Z}./"><img src="${Z}images/logo.jpg" alt="" width="66" height="50" loading="lazy"><span>${NOM}<small>Faciliter l'investissement immobilier partout et par tous</small></span></a>
 <ul class="reperes"><li>Ouvert depuis<b>2016</b>à Toumodi</li><li>Le magasin<b data-compte>${F.length}</b>rayons</li><li>Terre cuite<b data-compte>55</b>briques par m² de mur</li></ul></div>
 <hr><div class="large pied__bas">
@@ -141,7 +151,7 @@ function rendre(p) {
 <meta name="description" content="${ech(p.d)}">
 ${ANCRES[p.u] ? `<script>/* les anciens liens mènent à la bonne page */
 (function(){var v=${JSON.stringify(ANCRES[p.u])}[location.hash.slice(1)];if(v){var p=v.split('#');location.replace(p[0]+location.search+(p[1]?'#'+p[1]:''))}})()</script>` : ''}
-<link rel="canonical" href="${url}"><link rel="icon" href="${Z}images/logo.jpg"><meta name="theme-color" content="#318CE7">
+<!--HREFLANG--><link rel="canonical" href="${url}"><link rel="icon" href="${Z}images/logo.jpg"><meta name="theme-color" content="#318CE7">
 <meta property="og:type" content="website"><meta property="og:site_name" content="${NOM}"><meta property="og:locale" content="fr_CI"><meta property="og:url" content="${url}"><meta property="og:title" content="${ech(p.t)}"><meta property="og:description" content="${ech(p.d)}"><meta property="og:image" content="${SITE}images/partage-accueil.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Ubuntu:wght@300;400;700&display=swap">
@@ -153,8 +163,8 @@ ${ld ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>` : ''}
 <body class="a-rail">
 <a class="evite" href="#contenu">Aller au contenu</a>
 <header class="tete"><div class="barre"><a class="logo" href="${Z}./" aria-label="${NOM}, accueil"><img src="${Z}images/logo.jpg" alt="" width="66" height="50"><span>MIENYAKWAISO<small>ANWANZE SARL</small></span></a>
-<nav class="menu" id="menu" aria-label="Menu principal">${menu(p.u.replace(/index\.html$/, ''))}</nav>
-<div class="tete__outils"><a class="horaire" href="${Z}contact.html" hidden><b></b><small></small></a><button class="rond" type="button" data-rech aria-label="Rechercher">${ic('loupe')}</button><button class="bascule" type="button" aria-pressed="false" aria-label="Affichage de nuit">${ic('soleil')}<i></i>${ic('lune')}</button><button class="rond burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">${ic('menu')}</button></div></div></header>
+<nav class="menu" id="menu" aria-label="Menu principal">${menu(p.u.replace(/index\.html$/, ''))}<button class="bascule" type="button" aria-pressed="false">${ic('soleil')}<i></i>${ic('lune')}<span>Affichage de nuit</span></button></nav>
+<div class="tete__outils"><!--LANGUES--><a class="horaire" href="${Z}contact.html" hidden><b></b><small></small></a><button class="rond" type="button" data-rech aria-label="Rechercher">${ic('loupe')}</button><button class="bascule" type="button" aria-pressed="false" aria-label="Affichage de nuit">${ic('soleil')}<i></i>${ic('lune')}</button><button class="rond burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">${ic('menu')}</button></div></div></header>
 <main id="contenu">
 ${c}
 </main>
@@ -164,28 +174,32 @@ ${pied()}
 <script src="${Z}site.js?v=${V}" defer></script><script src="${Z}agrandir.js?v=2" defer></script><script src="${Z}prospection.js?v=3" defer></script>
 </body></html>
 `;
-  const f = new URL(p.u, ICI); mkdirSync(new URL('.', f), { recursive: true }); writeFileSync(f, html);
+  ecrire(p.u, html, SITE, ICI);
   return { u: p.u.replace(/index\.html$/, '') || './', t: p.court || p.t, d: p.d, x: nu(c).slice(0, 6000) };
 }
 const MAG = [['Quincaillerie', 'quincaillerie.html']], CON = [['Construction et BTP', 'btp.html']], NOUS = [['Qui sommes-nous', 'entreprise.html']];
 
 /* ---------------------------------------------------------------- pages */
 page('index.html', NOM + ' · Quincaillerie, briques de terre cuite, BTP', 'Quincaillerie ouverte depuis 2016 à Toumodi, briques de terre cuite fabriquées chez nous et prestations BTP. Livraison partout en Côte d\'Ivoire.', () => `
-<div class="hero accueil"><div class="hero__fond" data-fondu>${img('cuites-pile-perspective', 'Nos briques de terre cuite', { s: '100vw', now: 1, g: 1 })}${['carrelage', 'bureau-etudes', 'sechoir-allee-1', 'electricite'].map(n => `<img data-src="images/w/${n}-1400.webp" alt="">`).join('')}</div>
-<div class="large"><h1>Une société, trois métiers, une seule personne à qui parler</h1><button class="pause" type="button" aria-label="Arrêter le défilement des photos">${ic('pause')}</button><a class="pilule" href="#metiers">Que faisons-nous ?<i>${ic('brique')}</i></a></div></div>
-<section class="fil-actu" aria-label="Actualités"><div class="large"><div class="defile" data-annonces="fil" data-src="actualites/">
-${[['livraison.html', 'Combien coûte la livraison, et quand vous le savez'], ['maisons.html', 'Quelle maison pour votre famille ?'], ['marques.html', 'D\'où viennent nos matériaux'], ['confiance.html', 'Comment savoir si je peux vous confier mon argent ?'], ['habitat-sain.html', 'Dans quoi allez-vous vivre ?']].map(([u, t]) => `<a class="dossier" href="${u}"><b>${t}</b><small>Dossier</small></a>`).join('')}</div>
-<div class="defile__outils"><button type="button" data-sens="-1" aria-label="Actualités précédentes">${ic('gauche')}</button><button type="button" data-sens="1" aria-label="Actualités suivantes">${ic('fleche')}</button></div><p><a class="suite" href="actualites.html"><u>Toutes les actualités</u>${ic('fleche')}</a></p></div></section>
+<div class="hero accueil"><div class="hero__fond" data-fondu>${img('cuites-pile-perspective', 'Nos briques de terre cuite', { s: '100vw', now: 1, g: 1 })}${['carrelage', 'bureau-etudes', 'sechoir-allee-1', 'electricite'].map(n => `<img data-src="images/w/${n}-1400.webp"${NETTES.includes(n) ? ` data-srcset="images/w/${n}-640.webp 640w, images/w/${n}-1400.webp 1400w, images/w/${n}-2200.webp 2200w"` : ''} alt="">`).join('')}</div>
+<div class="large"><h1>Une société, trois métiers, une seule personne à qui parler</h1><p>Quincaillerie, briques de terre cuite et construction. À Toumodi depuis 2016, livré partout en Côte d'Ivoire.</p><button class="pause" type="button" aria-label="Arrêter le défilement des photos">${ic('pause')}</button></div></div>
+${acces('Ciment, tôle, brique, peinture…', [['liste', 'Ma liste', 'Composez, envoyez sur WhatsApp', 'ma-liste.html'], ['brique', 'Mon mur', 'Combien de briques ?', CALCUL], ['maison', 'Ma maison', 'Choisissez un format', 'maisons.html'], ['lieu', 'Construire au pays', 'Depuis l\'étranger', 'nos-maisons/']])}
 <section id="metiers"><div class="large"><h2>Nos métiers pour bâtir du solide</h2><p class="sous">Le matériau sans l'ouvrier ne donne rien. L'ouvrier sans le matériau non plus. Depuis 2016, à Toumodi, nous réunissons les deux sous une seule responsabilité. Et maintenant, nous fabriquons aussi nos briques.</p><div class="grandes">
 ${grande('quincaillerie.html', 'toles', 'L\'équipe devant le rayon des tôles', 'Quincaillerie', 'Seize rayons, du ciment aux luminaires, livrés partout en Côte d\'Ivoire.')}
 ${grande('terre-cuite.html', 'cuites-pile-haute', 'Une haute pile de nos briques', 'Terre cuite', 'Des briques grand format, faites de notre argile et cuites chez nous.')}
 ${grande('btp.html', 'bureau-etudes', 'Le bureau d\'études au travail', 'Construction', 'Plans, suivi de chantier et clé en main, avec un ingénieur de l\'ENSTP.')}
 ${grande('nos-maisons/', 'm4', 'Une maison à étage sur un jardin', 'Construire au pays', 'Votre maison en 3D, puis les photos datées de votre chantier.')}</div></div></section>
+<section class="lumiere" data-lumiere data-petite="${Z}images/w/mur-lumiere-1100.webp" data-grande="${Z}images/w/mur-lumiere-2200.webp"><img src="${Z}images/w/mur-lumiere-1100.webp" width="2200" height="862" alt="Un mur de nos briques cuites, vu de face" loading="lazy"><div class="large"><div><h2>Passez la main sur nos briques</h2><p>La lumière suit votre doigt. Ce sont nos vraies briques, avec leurs creux, leurs éclats et les marques du feu.</p></div><div class="heures" role="group" aria-label="Heure du jour"><button type="button" aria-pressed="false">Matin</button><button type="button" aria-pressed="false">Midi</button><button type="button" aria-pressed="false">Soir</button></div></div></section>
+<section class="gris"><div class="large rayons"><div><h2>Nos rayons au service de votre chantier</h2><p>Ajoutez ce qu'il vous faut à votre liste, puis envoyez-la en une fois sur WhatsApp. Nous chiffrons, puis nous livrons.</p><a class="suite" href="quincaillerie.html"><u>Voir les seize rayons</u>${ic('fleche')}</a></div>
+<div class="tuiles">${['ciment', 'fer-a-beton', 'toles', 'peinture', 'carrelage', 'tuyauterie', 'electricite', 'robinetterie', 'contreplaque', 'serrurerie'].map(fam).map(f => `<a href="${f.id}.html"><span class="face">${img(f.im, '', { s: '(max-width:760px) 50vw, 230px' })}<b>${f.t}</b></span><span class="dos"><b>${f.t}</b>${f.d}</span></a>`).join('')}</div></div></section>
+<section><div class="large"><h2>Ce que le feu change</h2><p class="sous">Faites glisser la poignée : à gauche, nos briques avant la cuisson. À droite, après.</p>${feu()}</div></section>
 <section class="vitrine">${img('sechoir-allee-1', 'Une allée de notre séchoir à briques', { s: '100vw', g: 1 })}<div class="large"><div><h2>Notre briqueterie, à Toumodi</h2><a class="suite" href="${TC}briqueterie.html"><u>Découvrir la briqueterie</u>${ic('fleche')}</a></div>
-<div class="fiche-blanche"><div class="vitrine__tete"><p>Brique grand format NYAKWAÏ</p><div><b class="nombre"><span data-compte>55</span><small>/m²</small></b>briques par m² de mur</div></div><h3>De l'argile de chez nous à votre mur</h3><p>Nous extrayons l'argile, nous la moulons, elle sèche à l'abri, puis elle passe au feu. Vous achetez au mètre carré de mur, dès 10 m². Le transport est chiffré à part.</p><a class="suite" href="${TC}calcul.html"><u>Calculer et dessiner mon mur</u>${ic('fleche')}</a></div></div></section>
-<section><div class="large rayons"><div><h2>Nos rayons au service de votre chantier</h2><p>Ajoutez ce qu'il vous faut à votre liste, puis envoyez-la en une fois sur WhatsApp. Nous chiffrons, puis nous livrons.</p><a class="suite" href="quincaillerie.html"><u>Voir les seize rayons</u>${ic('fleche')}</a></div>
-<div class="tuiles">${['ciment', 'fer-a-beton', 'toles', 'peinture', 'carrelage', 'tuyauterie', 'electricite', 'robinetterie', 'contreplaque', 'serrurerie'].map(fam).map(f => `<a href="${f.id}.html"><span class="face">${img(f.im, '', { s: '180px' })}<b>${f.t}</b></span><span class="dos"><b>${f.t}</b>${f.d}</span></a>`).join('')}</div></div></section>
-<section class="invite"><div class="invite__photo">${img('equipe', 'Une partie de notre équipe', { s: '(max-width:1100px) 50vw, 20vw' })}</div><div class="fiche-blanche"><h2>Construire au pays sans y être</h2><p>Vous êtes à Paris, à Milan, à Montréal ou à Abidjan. Vous voyez votre maison en 3D avant de construire, puis vous recevez les photos datées du chantier.</p><a class="btn" href="contact.html#construire-au-pays">Parler de mon projet</a></div><div class="invite__photo">${img('accueil-client', 'Des clients reçus au magasin', { s: '(max-width:1100px) 50vw, 20vw' })}</div><a class="pilule" href="nos-maisons/">Comment nous travaillons<i>${ic('brique')}</i></a></section>
+<div class="fiche-blanche"><div class="vitrine__tete"><p>Brique grand format NYAKWAÏ</p><div><b class="nombre"><span data-compte>55</span><small>/m²</small></b>briques par m² de mur</div></div><h3>De l'argile de chez nous à votre mur</h3><p>Nous extrayons l'argile, nous la moulons, elle sèche à l'abri, puis elle passe au feu. Vous achetez au mètre carré de mur, dès 10 m². Le transport est chiffré à part.</p>${calculette()}</div></div></section>
+<section><div class="large"><h2>Quelle maison pour votre famille ?</h2><p class="sous">Touchez un format : vous ajustez la surface et le nombre de briques s'affiche aussitôt. Images d'illustration, pas encore nos réalisations.</p><div class="maisons">${MAI.map(([t, m, n, d]) => `<a class="maison" href="maisons.html#${m}"><span class="ph">${img(n, 'Maison, image d\'illustration', { s: '(max-width:760px) 120px, 20vw' })}</span><span class="in"><b>${t}</b>${m} m²<br>${d}</span></a>`).join('')}</div></div></section>
+<section class="gris"><div class="large"><h2>Actualités</h2><p class="sous">Les mêmes annonces que sur notre page Facebook, et nos dossiers pour bien construire.</p><div class="trois" data-annonces="six" data-src="actualites/">
+${[['livraison.html', 'fer-a-beton', 'Le fer à béton au magasin', 'Combien coûte la livraison ?', 'Le transport est chiffré à part, et vous le connaissez avant de payer.'], ['marques.html', 'ciment-tien-01', 'Le stock de ciment du magasin', 'D\'où viennent nos matériaux', 'Les industriels chez qui nous achetons, pour que vous puissiez vérifier par vous-même.'], ['habitat-sain.html', 'cuites-pile-et-graminees', 'Nos briques et des herbes sèches', 'Dans quoi allez-vous vivre ?', 'Ce que nous appelons un habitat sain, et pourquoi la terre y a sa place.']].map(([u, n, alt, t, d]) => carte(u, n, alt, t, d, { lien: 'Lire la suite', cl: 'dossier' })).join('')}</div><p style="margin-top:28px"><a class="suite" href="actualites.html"><u>Toutes les actualités</u>${ic('fleche')}</a></p></div></section>
+<section><div class="large deux"><div><h2>« Comment je sais que vous n'allez pas partir avec mon argent ? »</h2>${questions([FAQ[0], FAQ[1], FAQ[3], FAQ[5]])}<p style="margin-top:26px"><a class="suite" href="confiance.html"><u>Toutes nos réponses, même celles qui nous dérangent</u>${ic('fleche')}</a></p></div>${photo('equipe', 'Une partie de notre équipe', 'Une partie de notre équipe, à Toumodi.')}</div></section>
+<section class="invite"><div class="invite__photo">${img('bureau-etudes', 'Le bureau d\'études au travail', { s: '(max-width:1100px) 50vw, 20vw' })}</div><div class="fiche-blanche"><h2>Construire au pays sans y être</h2><p>Vous êtes à Paris, à Milan, à Montréal ou à Abidjan. Vous voyez votre maison en 3D avant de construire, puis vous recevez les photos datées du chantier.</p><a class="btn" href="contact.html#construire-au-pays">Parler de mon projet</a></div><div class="invite__photo">${img('accueil-client', 'Des clients reçus au magasin', { s: '(max-width:1100px) 50vw, 20vw' })}</div><a class="pilule" href="nos-maisons/">Comment nous travaillons<i>${ic('brique')}</i></a></section>
 `);
 
 page('quincaillerie.html', 'La quincaillerie', 'Ciment, fer à béton, tôles, peinture, carrelage, plomberie, électricité : seize familles de matériaux à Toumodi, livrées partout en Côte d\'Ivoire.', () => `
@@ -310,7 +324,6 @@ ${ouv('Dites-nous ce que vous voulez construire', 'Le plus rapide est WhatsApp. 
 <div class="cta-final"></div>`, { court: 'Contact' });
 
 const index = pages.map(rendre);
-writeFileSync(new URL('recherche.json', ICI), '[\n' + index.map(x => JSON.stringify(x)).join(',\n') + '\n]\n');
-writeFileSync(new URL('sitemap.xml', ICI), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${index.map(x => `<url><loc>${SITE}${x.u === './' ? '' : x.u}</loc></url>`).join('\n')}\n</urlset>\n`);
+finir(index, SITE, ICI);
 writeFileSync(new URL('robots.txt', ICI), `User-agent: *\nAllow: /\nSitemap: ${SITE}sitemap.xml\n`);
-console.log(pages.length + ' pages construites');
+console.log(pages.length + ' pages construites, en quatre langues');

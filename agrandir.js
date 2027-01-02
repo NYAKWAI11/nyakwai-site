@@ -16,12 +16,12 @@
     '.agr .vue{overflow:auto;display:flex;touch-action:pan-x pan-y pinch-zoom;overscroll-behavior:contain;background:#F4F8FC}' +
     '.agr .vue img{margin:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;flex:none}' +
     '.agr .vue.pres img{max-width:none;max-height:none;cursor:zoom-out}' +
-    '.agr .bas{display:flex;align-items:center;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));border-top:4px solid #FF9B00;background:#fff}' +
-    '.agr .lég{flex:1;min-width:0;font:600 15px/1.35 "Public Sans",system-ui,sans-serif;text-align:center}' +
+    '.agr .bas{display:flex;align-items:center;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));border-top:4px solid #318CE7;background:#fff}' +
+    '.agr .lég{flex:1;min-width:0;font:600 15px/1.35 Roboto,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;text-align:center}' +
     '.agr .lég small{display:block;font-weight:400;font-size:13px;color:#4C5F72}' +
     '.agr button{flex:none;width:48px;height:48px;border:0;border-radius:50%;background:#318CE7;color:#04213F;font:700 24px/1 system-ui,sans-serif;cursor:pointer}' +
     '.agr .x{position:absolute;top:12px;right:12px;z-index:2;box-shadow:0 4px 16px rgba(27,53,80,.3)}' +
-    '.agr button:focus-visible{outline:3px solid #FF9B00;outline-offset:2px}' +
+    '.agr button:focus-visible{outline:3px solid #0D4382;outline-offset:2px}' +
     '[data-agr]{cursor:zoom-in}' +
     '.agr-cadre{position:relative}' +
     '.agr-cadre>.loupe{position:absolute;right:8px;top:8px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.94);display:flex;align-items:center;justify-content:center;pointer-events:none;padding:0;box-shadow:0 2px 8px rgba(27,53,80,.25);inset:8px 8px auto auto;z-index:2}' +
